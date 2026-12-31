@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="ja" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="saltter（saltter.f5.si）の姉妹サイト。アカウント制で落ち着いて議論・情報共有ができるリアルタイムオンライン掲示板です。">
+  <title>saltter掲示板 — saltter関連コミュニティ</title>
+
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            salt: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              300: '#7cc8fb',
+              400: '#38aef8',
+              500: '#0e93e9',
+              600: '#0274c7',
+              700: '#035da1',
+              800: '#074f85',
+              900: '#0c426e',
+              950: '#082a49',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-salt-200 dark:selection:bg-salt-800">
+
+  <!-- アプリケーションルートコンテナ -->
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- 固定ヘッダー -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- ブランドロゴ -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-salt-500 rounded-xl p-1 -ml-1">
+            <!-- saltter 結晶モチーフ + スレッドライン SVG -->
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-salt-500 to-salt-700 text-white flex items-center justify-center shadow-sm shadow-salt-500/20 group-hover:from-salt-400 group-hover:to-salt-600 transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 4v10l-7 4-7-4V7l7-4z"></path>
+                <path d="M8.5 10.5h7"></path>
+                <path d="M8.5 13.5h4.5"></path>
+              </svg>
+            </span>
+            <span class="flex flex-col leading-tight">
+              <span class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+                saltter掲示板
+              </span>
+              <span class="hidden sm:inline text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide">
+                saltter関連コミュニティ
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <!-- デスクトップ検索バー -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="desktopSearchInput"
+              type="search"
+              placeholder="スレッドタイトル・本文・タグ・投稿者を検索"
+              aria-label="スレッド検索"
+              class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-transparent focus:bg-white dark:focus:bg-slate-900 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none transition placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            >
+          </div>
+        </div>
+
+        <!-- ヘッダー右側アクション -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- saltter本家リンク（デスクトップ） -->
+          <a
+            href="https://saltter.f5.si"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition"
+            title="saltter本家サイトを開く"
+          >
+            <span>saltter</span>
+            <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+
+          <!-- テーマ切替ボタン -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-salt-500"
+            aria-label="表示テーマを切り替え"
+            title="ライト / ダークモード切替"
+          >
+            <svg id="themeIconSun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <!-- ヘッダー認証エリア（JSで動的描画） -->
+          <div id="headerAuthArea" class="flex items-center gap-2"></div>
+        </div>
+      </div>
+
+      <!-- モバイル検索バー -->
+      <div class="md:hidden px-4 pb-3">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="mobileSearchInput"
+            type="search"
+            placeholder="スレッド・タグ・投稿者を検索"
+            aria-label="モバイル検索"
+            class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-transparent focus:bg-white dark:focus:bg-slate-900 focus:border-salt-500 outline-none transition placeholder:text-slate-400"
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- システム・接続状態通知バナー -->
+    <div id="systemBanner" class="hidden border-b border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+        <div class="flex items-start sm:items-center gap-2">
+          <svg class="w-4 h-4 shrink-0 mt-0.5 sm:mt-0 text-amber-600 dark:text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="systemBannerText"></span>
+        </div>
+        <button id="systemBannerAction" type="button" class="hidden self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition">
+          再試行
+        </button>
+      </div>
+    </div>
+
+    <!-- メイン3カラムレイアウト -->
+    <div class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 pb-24 lg:pb-10 flex gap-6 items-start">
+
+      <!-- 左サイドバー（デスクトップ） -->
+      <aside class="hidden lg:flex flex-col gap-5 w-60 shrink-0 sticky top-24">
+        <!-- カテゴリナビゲーション -->
+        <nav aria-label="カテゴリ一覧" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 shadow-sm">
+          <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            カテゴリ
+          </p>
+          <ul id="desktopCategoryNav" class="space-y-0.5"></ul>
+        </nav>
+
+        <!-- パーソナル＆案内ナビ -->
+        <nav aria-label="メニュー" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 shadow-sm">
+          <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            マイメニュー
+          </p>
+          <ul class="space-y-0.5" id="desktopPersonalNav">
+            <li>
+              <button type="button" data-nav-view="bookmarks" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                </svg>
+                <span>ブックマーク</span>
+                <span id="sidebarBookmarkCount" class="ml-auto text-xs tabular-nums text-slate-400">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-view="myposts" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>自分の投稿</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-view="profile" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>アカウント設定</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-view="guide" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>利用ガイド・規約</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- フッタークレジット -->
+        <p class="px-2 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+          saltter掲示板は <a href="https://saltter.f5.si" target="_blank" rel="noopener noreferrer" class="underline hover:text-salt-600 dark:hover:text-salt-400">saltter.f5.si</a> の姉妹サイトです。
+        </p>
+      </aside>
+
+      <!-- 中央メインコンテンツ -->
+      <main id="mainContent" class="flex-1 min-w-0 w-full"></main>
+
+      <!-- 右サイドバー（大画面） -->
+      <aside class="hidden xl:flex flex-col gap-5 w-72 shrink-0 sticky top-24">
+        <!-- 新規スレッド作成ボタン -->
+        <button
+          id="rightNewThreadBtn"
+          type="button"
+          class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-salt-600 hover:bg-salt-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-salt-600/20 transition"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>新規スレッドを作成</span>
+        </button>
+
+        <!-- アカウントカード -->
+        <div id="rightAccountCard" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm"></div>
+
+        <!-- コミュニティ統計カード -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              コミュニティ状況
+            </h2>
+            <span id="connectionDot" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              接続中
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div id="statThreads" class="text-lg font-bold tabular-nums text-slate-900 dark:text-white">-</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">スレッド</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div id="statReplies" class="text-lg font-bold tabular-nums text-slate-900 dark:text-white">-</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">返信</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div id="statMembers" class="text-lg font-bold tabular-nums text-slate-900 dark:text-white">-</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">登録者</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 人気のタグ -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              注目タグ
+            </h2>
+            <button id="clearTagFilterBtn" type="button" class="hidden text-[11px] font-medium text-salt-600 dark:text-salt-400 hover:underline">
+              解除
+            </button>
+          </div>
+          <div id="popularTagsArea" class="flex flex-wrap gap-1.5">
+            <span class="text-xs text-slate-400">まだタグがありません</span>
+          </div>
+        </div>
+
+        <!-- 姉妹サイトカード -->
+        <a
+          href="https://saltter.f5.si"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-salt-400 dark:hover:border-salt-700 rounded-2xl p-4 shadow-sm transition"
+        >
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-semibold text-salt-600 dark:text-salt-400">姉妹サイト</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-salt-500 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">saltter</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+            saltterへ戻る・本家のタイムラインとあわせてご活用ください。
+          </p>
+        </a>
+      </aside>
+    </div>
+
+    <!-- モバイル下部ナビゲーション -->
+    <nav aria-label="モバイルナビゲーション" class="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
+      <div class="grid grid-cols-5 h-16 max-w-lg mx-auto">
+        <button type="button" data-mobile-nav="home" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>一覧</span>
+        </button>
+        <button type="button" data-mobile-nav="bookmarks" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+          </svg>
+          <span>保存</span>
+        </button>
+        <button type="button" data-mobile-nav="compose" class="flex flex-col items-center justify-center">
+          <span class="w-11 h-11 rounded-2xl bg-salt-600 hover:bg-salt-700 text-white flex items-center justify-center shadow-md shadow-salt-600/25">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+        </button>
+        <button type="button" data-mobile-nav="guide" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>規約</span>
+        </button>
+        <button type="button" data-mobile-nav="account" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>アカウント</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- モーダルレイヤー -->
+  <div id="modalRoot" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+    <div id="modalCard" class="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-auto"></div>
+  </div>
+
+  <!-- トースト通知コンテナ -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none" aria-live="polite"></div>
+
+  <!-- Firebase & アプリケーション本体 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithCustomToken,
+      signInAnonymously,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      updateProfile,
+      sendPasswordResetEmail,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      serverTimestamp,
+      arrayUnion,
+      arrayRemove,
+      increment
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * =========================================================================
+     * 独自ホスティング（saltter.f5.si 等）用のFirebase設定
+     * -------------------------------------------------------------------------
+     * 実行環境から __firebase_config が注入されている場合はそちらが優先されます。
+     * ご自身のFirebaseプロジェクトへ公開する際は、以下の値を置き換えてください。
+     * =========================================================================
+     */
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_WEB_APP_ID"
+    };
+
+    const hasEnvConfig = typeof __firebase_config !== "undefined";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "saltter-bbs";
+
+    let firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+    if (hasEnvConfig) {
+      try {
+        firebaseConfig = JSON.parse(__firebase_config);
+      } catch (err) {
+        console.error("Firebase環境設定の解析に失敗しました:", err);
+      }
+    }
+
+    const isConfigValid = Boolean(
+      firebaseConfig &&
+      typeof firebaseConfig.apiKey === "string" &&
+      firebaseConfig.apiKey.length > 0 &&
+      !firebaseConfig.apiKey.startsWith("YOUR_")
+    );
+
+    /**
+     * カテゴリ定義（firestore.rules の isValidCategory と一致させること）
+     */
+    const CATEGORIES = [
+      { id: "all", label: "すべて", badge: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300" },
+      { id: "general", label: "総合", badge: "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300" },
+      { id: "saltter", label: "saltter本家・連携", badge: "bg-salt-100 text-salt-800 dark:bg-salt-900/60 dark:text-salt-300" },
+      { id: "chat", label: "雑談", badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300" },
+      { id: "tech", label: "テクノロジー・開発", badge: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300" },
+      { id: "question", label: "質問・相談", badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300" },
+      { id: "news", label: "お知らせ", badge: "bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300" }
+    ];
+
+    const POST_CATEGORIES = CATEGORIES.filter((c) => c.id !== "all");
+
+    /**
+     * アプリケーション状態（インメモリ管理：localStorage は使用しません）
+     */
+    const state = {
+      firebaseReady: false,
+      authUser: null,          // Firebase Auth上の現在のユーザー（匿名含む）
+      isMember: false,         // メールまたはGoogleでログイン済みの正規会員か
+      isLoggingOut: false,
+      profile: null,           // 現在の正規会員プロフィールドキュメント
+      pendingSignup: null,     // 新規登録直後の表示名・ハンドル一時保持
+
+      threads: [],             // 全スレッドキャッシュ
+      replies: [],             // 全返信キャッシュ
+      profiles: {},            // uid -> profile マップ
+      bookmarks: new Set(),    // ブックマーク済み threadId 集合
+
+      loadingThreads: true,
+      loadingReplies: true,
+      connectionStatus: "connecting", // connecting | connected | error | unconfigured
+
+      view: "list",            // list | thread | bookmarks | myposts | profile | guide
+      activeThreadId: null,
+      selectedCategory: "all",
+      selectedTag: null,
+      searchQuery: "",
+      sortBy: "lastReply",     // lastReply | newest | likes | replies
+      theme: "light",          // light | dark
+      replyDraft: "",
+      replyToNumber: null,
+      highlightedPostNum: null,
+
+      unsubscribers: {
+        threads: null,
+        replies: null,
+        profiles: null,
+        bookmarks: null,
+        settings: null
+      }
+    };
+
+    let app = null;
+    let auth = null;
+    let db = null;
+
+    /**
+     * Firestore コレクション参照ヘルパー（Strict Path Rule 1 準拠）
+     */
+    const getThreadsCol = () => collection(db, "artifacts", appId, "public", "data", "threads");
+    const getRepliesCol = () => collection(db, "artifacts", appId, "public", "data", "replies");
+    const getProfilesCol = () => collection(db, "artifacts", appId, "public", "data", "profiles");
+    const getReportsCol = () => collection(db, "artifacts", appId, "public", "data", "reports");
+    const getBookmarksCol = (uid) => collection(db, "artifacts", appId, "users", uid, "bookmarks");
+    const getPreferencesDoc = (uid) => doc(db, "artifacts", appId, "users", uid, "settings", "preferences");
+
+    /**
+     * セキュリティ＆フォーマット用ユーティリティ
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url) {
+      if (!url || typeof url !== "string") return null;
+      try {
+        const parsed = new URL(url.trim());
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+      } catch {
+        return null;
+      }
+      return null;
+    }
+
+    /**
+     * 本文の安全な整形（XSS対策 → URLリンク化 → >>N アンカーリンク化 → 改行維持）
+     */
+    function formatBodyText(rawText) {
+      const escaped = escapeHtml(rawText || "");
+      // https:// または http:// の安全なリンク化
+      const withLinks = escaped.replace(
+        /(https?:\/\/[^\s<>"']+)/g,
+        (match) => {
+          const clean = match.replace(/&amp;/g, "&");
+          const safe = sanitizeUrl(clean);
+          if (!safe) return match;
+          return `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer" class="text-salt-600 dark:text-salt-400 underline underline-offset-2 break-all hover:text-salt-700 dark:hover:text-salt-300">${match}</a>`;
+        }
+      );
+      // >>N 形式のアンカー参照をジャンプボタン化
+      const withAnchors = withLinks.replace(
+        /&gt;&gt;(\d{1,5})/g,
+        (_, num) =>
+          `<button type="button" data-anchor-jump="${num}" class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md bg-salt-50 dark:bg-salt-900/60 text-salt-700 dark:text-salt-300 border border-salt-200 dark:border-salt-800 text-xs font-semibold tabular-nums hover:bg-salt-100 dark:hover:bg-salt-800 transition">&gt;&gt;${num}</button>`
+      );
+      return withAnchors.replace(/\n/g, "<br>");
+    }
+
+    function toDateObj(ts) {
+      if (!ts) return new Date();
+      if (typeof ts.toDate === "function") return ts.toDate();
+      if (ts instanceof Date) return ts;
+      if (typeof ts.seconds === "number") return new Date(ts.seconds * 1000);
+      return new Date(ts);
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return "送信中...";
+      const date = toDateObj(ts);
+      const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+      if (diffSec < 10) return "たった今";
+      if (diffSec < 60) return `${diffSec}秒前`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}分前`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return `${diffHour}時間前`;
+      const diffDay = Math.floor(diffHour / 24);
+      if (diffDay < 7) return `${diffDay}日前`;
+      return formatDateTime(ts, true);
+    }
+
+    function formatDateTime(ts, dateOnly = false) {
+      if (!ts) return "同期中";
+      const d = toDateObj(ts);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      if (dateOnly) return `${y}/${m}/${day}`;
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${y}/${m}/${day} ${hh}:${mm}`;
+    }
+
+    function getCategoryMeta(id) {
+      return CATEGORIES.find((c) => c.id === id) || CATEGORIES[1];
+    }
+
+    function getInitials(name) {
+      const clean = (name || "?").trim();
+      return clean.slice(0, 1).toUpperCase();
+    }
+
+    /**
+     * ユーザーアバター描画（外部URL失敗時はイニシャルSVG相当にフォールバック）
+     */
+    function renderAvatar(name, photoURL, sizeClass = "w-9 h-9 text-sm") {
+      const safePhoto = sanitizeUrl(photoURL);
+      const initials = escapeHtml(getInitials(name));
+      if (safePhoto) {
+        return `
+          <span class="relative inline-flex items-center justify-center ${sizeClass} rounded-full overflow-hidden shrink-0 bg-salt-100 dark:bg-salt-900 text-salt-700 dark:text-salt-300 font-bold border border-slate-200 dark:border-slate-700">
+            <img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(name || "")}" class="w-full h-full object-cover" onerror="this.remove();">
+            <span class="absolute inset-0 flex items-center justify-center -z-10">${initials}</span>
+          </span>
+        `;
+      }
+      return `
+        <span class="inline-flex items-center justify-center ${sizeClass} rounded-full shrink-0 bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 text-slate-700 dark:text-slate-200 font-bold select-none">
+          ${initials}
+        </span>
+      `;
+    }
+
+    /**
+     * クリップボードコピー（iFrame制限対策として execCommand を利用）
+     */
+    function copyToClipboard(text, successMsg = "コピーしました") {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast(successMsg, "success");
+        } else {
+          showToast("コピーに失敗しました", "error");
+        }
+      } catch (err) {
+        console.error("コピー処理エラー:", err);
+        showToast("コピーできませんでした", "error");
+      }
+    }
+
+    /**
+     * トースト通知表示
+     */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-800 dark:border-slate-200",
+        error: "bg-rose-600 text-white border-rose-700",
+        info: "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-700"
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transition-all duration-200 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-1");
+        setTimeout(() => toast.remove(), 220);
+      }, 3400);
+    }
+
+    /**
+     * システムバナー表示・非表示
+     */
+    function setSystemBanner(text, retryHandler = null) {
+      const banner = document.getElementById("systemBanner");
+      const textEl = document.getElementById("systemBannerText");
+      const actionBtn = document.getElementById("systemBannerAction");
+      if (!text) {
+        banner.classList.add("hidden");
+        return;
+      }
+      textEl.textContent = text;
+      banner.classList.remove("hidden");
+      if (retryHandler) {
+        actionBtn.classList.remove("hidden");
+        actionBtn.onclick = retryHandler;
+      } else {
+        actionBtn.classList.add("hidden");
+        actionBtn.onclick = null;
+      }
+    }
+
+    function updateConnectionUI() {
+      const dot = document.getElementById("connectionDot");
+      if (!dot) return;
+      if (state.connectionStatus === "connected") {
+        dot.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400";
+        dot.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>接続中`;
+      } else if (state.connectionStatus === "connecting") {
+        dot.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-600 dark:text-amber-400";
+        dot.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>同期中`;
+      } else if (state.connectionStatus === "unconfigured") {
+        dot.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400";
+        dot.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span>未設定`;
+      } else {
+        dot.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-rose-600 dark:text-rose-400";
+        dot.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span>接続エラー`;
+      }
+    }
+
+    /**
+     * テーマ切替（システム設定を初期値とし、会員時はプライベート設定に同期）
+     */
+    function applyTheme(theme, persist = false) {
+      state.theme = theme === "dark" ? "dark" : "light";
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+      const sun = document.getElementById("themeIconSun");
+      const moon = document.getElementById("themeIconMoon");
+      if (state.theme === "dark") {
+        sun.classList.remove("hidden");
+        moon.classList.add("hidden");
+      } else {
+        sun.classList.add("hidden");
+        moon.classList.remove("hidden");
+      }
+      if (persist && state.isMember && state.authUser && db) {
+        setDoc(
+          getPreferencesDoc(state.authUser.uid),
+          {
+            theme: state.theme,
+            compactMode: false,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        ).catch((err) => {
+          console.error("テーマ設定の保存に失敗:", err);
+        });
+      }
+    }
+
+    /**
+     * Firebase Auth エラーコードの日本語変換
+     */
+    function translateAuthError(err) {
+      const code = err?.code || "";
+      switch (code) {
+        case "auth/invalid-email":
+          return "メールアドレスの形式が正しくありません。";
+        case "auth/user-disabled":
+          return "このアカウントは現在無効化されています。";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+          return "メールアドレスまたはパスワードが一致しません。";
+        case "auth/email-already-in-use":
+          return "このメールアドレスは既に登録されています。ログインをお試しください。";
+        case "auth/weak-password":
+          return "パスワードは6文字以上で設定してください。";
+        case "auth/popup-closed-by-user":
+          return "Googleログインのウィンドウが閉じられました。";
+        case "auth/popup-blocked":
+          return "ブラウザによってポップアップがブロックされました。許可してからお試しください。";
+        case "auth/cancelled-popup-request":
+          return "ログイン処理をキャンセルしました。";
+        case "auth/unauthorized-domain":
+          return "現在のドメインがFirebase Authenticationの「承認済みドメイン」に登録されていません。";
+        case "auth/operation-not-allowed":
+          return "この認証方式は現在のFirebaseプロジェクトで有効化されていません。Firebase ConsoleのAuthentication設定をご確認ください。";
+        case "auth/too-many-requests":
+          return "試行回数が多いため一時的に制限されています。しばらく待ってから再度お試しください。";
+        case "auth/network-request-failed":
+          return "ネットワークエラーが発生しました。通信環境をご確認ください。";
+        default:
+          return `認証エラーが発生しました（${code || "不明なエラー"}）。`;
+      }
+    }
+
+    /**
+     * 会員判定（email/password または Google でログインしているユーザーのみ正規会員）
+     */
+    function checkIsRegisteredMember(user) {
+      if (!user || user.isAnonymous) return false;
+      const providers = Array.isArray(user.providerData) ? user.providerData : [];
+      return providers.some((p) => p.providerId === "google.com" || p.providerId === "password");
+    }
+
+    function getCurrentMemberDisplay() {
+      const u = state.authUser;
+      const p = state.profile;
+      const fallbackName = u?.displayName || (u?.email ? u.email.split("@")[0] : "メンバー");
+      const fallbackHandle = `user_${(u?.uid || "member").replace(/[^a-zA-Z0-9]/g, "").slice(0, 8)}`;
+      return {
+        uid: u?.uid || "",
+        displayName: (p?.displayName || fallbackName).slice(0, 40),
+        handle: (p?.handle || fallbackHandle).slice(0, 24),
+        photoURL: p?.photoURL || u?.photoURL || null,
+        bio: p?.bio || "",
+        saltterId: p?.saltterId || "",
+        provider: p?.provider || u?.providerData?.[0]?.providerId || "password"
+      };
+    }
+
+    /**
+     * 会員プロフィールの確認・作成（初回ログイン時など）
+     */
+    async function ensureMemberProfile(user, explicitProfile = null) {
+      if (!user || !db) return null;
+      const profileRef = doc(getProfilesCol(), user.uid);
+      try {
+        const snap = await getDoc(profileRef);
+        if (snap.exists()) {
+          const existing = snap.data();
+          state.profile = { id: snap.id, ...existing };
+          return state.profile;
+        }
+        const providerId = user.providerData?.some((p) => p.providerId === "google.com")
+          ? "google.com"
+          : "password";
+        const baseHandle = (explicitProfile?.handle || `user_${user.uid.replace(/[^a-zA-Z0-9]/g, "").slice(0, 8)}`)
+          .replace(/[^a-zA-Z0-9_]/g, "")
+          .slice(0, 20);
+        const safeHandle = baseHandle.length >= 3 ? baseHandle : `user_${Date.now().toString(36).slice(-5)}`;
+        const safeName = (explicitProfile?.displayName || user.displayName || user.email?.split("@")[0] || "saltterメンバー")
+          .trim()
+          .slice(0, 40);
+
+        const newProfile = {
+          uid: user.uid,
+          displayName: safeName || "saltterメンバー",
+          handle: safeHandle,
+          bio: "",
+          photoURL: sanitizeUrl(user.photoURL) || null,
+          provider: providerId,
+          saltterId: "",
+          role: "member",
+          postCount: 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        await setDoc(profileRef, newProfile);
+        state.profile = { id: user.uid, ...newProfile, createdAt: new Date(), updatedAt: new Date() };
+        return state.profile;
+      } catch (err) {
+        console.error("プロフィール取得・作成エラー:", err);
+        showToast("プロフィールの同期に失敗しました", "error");
+        return null;
+      }
+    }
+
+    /**
+     * 全リスナーの安全解除
+     */
+    function unsubscribePublicListeners() {
+      ["threads", "replies", "profiles"].forEach((key) => {
+        if (typeof state.unsubscribers[key] === "function") {
+          state.unsubscribers[key]();
+          state.unsubscribers[key] = null;
+        }
+      });
+    }
+
+    function unsubscribePrivateListeners() {
+      ["bookmarks", "settings"].forEach((key) => {
+        if (typeof state.unsubscribers[key] === "function") {
+          state.unsubscribers[key]();
+          state.unsubscribers[key] = null;
+        }
+      });
+    }
+
+    /**
+     * 公開データのリアルタイム購読（Rule 1 & Rule 2 & Rule 3 準拠）
+     */
+    function attachPublicListeners() {
+      if (!state.authUser || !db) return;
+      unsubscribePublicListeners();
+
+      state.connectionStatus = "connecting";
+      updateConnectionUI();
+
+      // スレッド購読（where / orderBy / limit 不使用）
+      state.unsubscribers.threads = onSnapshot(
+        getThreadsCol(),
+        (snapshot) => {
+          state.threads = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          state.loadingThreads = false;
+          state.connectionStatus = "connected";
+          setSystemBanner(null);
+          updateConnectionUI();
+          updateStatsAndTags();
+          renderMain();
+        },
+        (error) => {
+          console.error("スレッド購読エラー:", error);
+          state.loadingThreads = false;
+          state.connectionStatus = "error";
+          updateConnectionUI();
+          const msg = error?.code === "permission-denied"
+            ? "Firestoreの読み取り権限がありません。firestore.rules が正しく適用されているかご確認ください。"
+            : "スレッドの同期中にエラーが発生しました。通信状態をご確認ください。";
+          setSystemBanner(msg, () => attachPublicListeners());
+          renderMain();
+        }
+      );
+
+      // 返信購読
+      state.unsubscribers.replies = onSnapshot(
+        getRepliesCol(),
+        (snapshot) => {
+          state.replies = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          state.loadingReplies = false;
+          updateStatsAndTags();
+          if (state.view === "thread") {
+            renderMain();
+          }
+        },
+        (error) => {
+          console.error("返信購読エラー:", error);
+          state.loadingReplies = false;
+        }
+      );
+
+      // 公開プロフィール購読
+      state.unsubscribers.profiles = onSnapshot(
+        getProfilesCol(),
+        (snapshot) => {
+          const map = {};
+          snapshot.docs.forEach((d) => {
+            map[d.id] = { id: d.id, ...d.data() };
+          });
+          state.profiles = map;
+          if (state.authUser && state.isMember && map[state.authUser.uid]) {
+            state.profile = map[state.authUser.uid];
+          }
+          updateStatsAndTags();
+          renderAuthUI();
+          if (state.view === "profile") {
+            renderMain();
+          }
+        },
+        (error) => {
+          console.error("プロフィール購読エラー:", error);
+        }
+      );
+    }
+
+    /**
+     * 会員プライベートデータ購読（ブックマーク・表示設定）
+     */
+    function attachPrivateListeners(uid) {
+      if (!uid || !db) return;
+      unsubscribePrivateListeners();
+
+      state.unsubscribers.bookmarks = onSnapshot(
+        getBookmarksCol(uid),
+        (snapshot) => {
+          state.bookmarks = new Set(snapshot.docs.map((d) => d.id));
+          updateBookmarkCountUI();
+          if (state.view === "bookmarks" || state.view === "list" || state.view === "thread") {
+            renderMain();
+          }
+        },
+        (error) => {
+          console.error("ブックマーク購読エラー:", error);
+        }
+      );
+
+      state.unsubscribers.settings = onSnapshot(
+        getPreferencesDoc(uid),
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.theme === "dark" || data.theme === "light") {
+              applyTheme(data.theme, false);
+            }
+          }
+        },
+        (error) => {
+          console.error("個人設定購読エラー:", error);
+        }
+      );
+    }
+
+    /**
+     * 認証状態変更ハンドラ
+     */
+    async function handleAuthChanged(user) {
+      state.authUser = user || null;
+      if (!user) {
+        state.isMember = false;
+        state.profile = null;
+        state.bookmarks = new Set();
+        unsubscribePrivateListeners();
+        unsubscribePublicListeners();
+        updateBookmarkCountUI();
+        renderAuthUI();
+        renderMain();
+        return;
+      }
+
+      const member = checkIsRegisteredMember(user);
+      state.isMember = member;
+
+      if (member) {
+        await ensureMemberProfile(user, state.pendingSignup);
+        state.pendingSignup = null;
+        attachPrivateListeners(user.uid);
+      } else {
+        state.profile = null;
+        state.bookmarks = new Set();
+        unsubscribePrivateListeners();
+      }
+
+      updateBookmarkCountUI();
+      attachPublicListeners();
+      renderAuthUI();
+      renderMain();
+    }
+
+    /**
+     * Firebase 初期化＆初期認証（Rule 3: 必ず先に認証してからクエリ開始）
+     */
+    async function initFirebase() {
+      if (!isConfigValid) {
+        state.firebaseReady = false;
+        state.loadingThreads = false;
+        state.loadingReplies = false;
+        state.connectionStatus = "unconfigured";
+        updateConnectionUI();
+        setSystemBanner("Firebase設定がまだ入力されていません。HTML内の CUSTOM_FIREBASE_CONFIG をご自身のプロジェクト設定に置き換えてください。");
+        renderAuthUI();
+        renderMain();
+        return;
+      }
+
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        state.firebaseReady = true;
+
+        onAuthStateChanged(auth, handleAuthChanged);
+
+        // 初期認証が未確立の場合、カスタムトークン優先 → 匿名ログインへフォールバック
+        if (!auth.currentUser) {
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+        }
+      } catch (err) {
+        console.error("Firebase初期化エラー:", err);
+        state.loadingThreads = false;
+        state.loadingReplies = false;
+        state.connectionStatus = "error";
+        updateConnectionUI();
+        setSystemBanner(`Firebaseへの接続に失敗しました: ${err?.message || "設定をご確認ください"}`);
+        renderAuthUI();
+        renderMain();
+      }
+    }
+
+    /**
+     * 会員ログイン要求ガード（未ログイン時は認証モーダルを開く）
+     */
+    function requireMember(actionLabel = "この操作") {
+      if (!state.firebaseReady) {
+        showToast("Firebase設定が未完了のため操作できません", "error");
+        return false;
+      }
+      if (!state.isMember || !state.authUser) {
+        openAuthModal("login", `${actionLabel}を行うにはアカウント登録またはログインが必要です。`);
+        return false;
+      }
+      return true;
+    }
+
+    /**
+     * 統計・注目タグ・サイドバー件数の更新
+     */
+    function updateStatsAndTags() {
+      document.getElementById("statThreads").textContent = String(state.threads.length);
+      document.getElementById("statReplies").textContent = String(state.replies.length);
+      document.getElementById("statMembers").textContent = String(Object.keys(state.profiles).length);
+
+      const tagCounts = {};
+      state.threads.forEach((t) => {
+        if (Array.isArray(t.tags)) {
+          t.tags.forEach((raw) => {
+            const tag = String(raw || "").trim();
+            if (tag) {
+              tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+            }
+          });
+        }
+      });
+
+      const sortedTags = Object.entries(tagCounts)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"))
+        .slice(0, 12);
+
+      const tagsArea = document.getElementById("popularTagsArea");
+      const clearBtn = document.getElementById("clearTagFilterBtn");
+      if (state.selectedTag) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      if (sortedTags.length === 0) {
+        tagsArea.innerHTML = `<span class="text-xs text-slate-400">まだタグがありません</span>`;
+      } else {
+        tagsArea.innerHTML = sortedTags
+          .map(([tag, count]) => {
+            const active = state.selectedTag === tag;
+            return `
+              <button
+                type="button"
+                data-tag-filter="${escapeHtml(tag)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                  active
+                    ? "bg-salt-600 text-white border-salt-600"
+                    : "bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-salt-400"
+                }"
+              >
+                <span>#${escapeHtml(tag)}</span>
+                <span class="tabular-nums opacity-70">${count}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function updateBookmarkCountUI() {
+      const el = document.getElementById("sidebarBookmarkCount");
+      if (el) el.textContent = String(state.bookmarks.size);
+    }
+
+    /**
+     * 左サイドバー カテゴリ描画
+     */
+    function renderCategoryNav() {
+      const nav = document.getElementById("desktopCategoryNav");
+      nav.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.view === "list" && state.selectedCategory === cat.id;
+        const count =
+          cat.id === "all"
+            ? state.threads.length
+            : state.threads.filter((t) => t.category === cat.id).length;
+        return `
+          <li>
+            <button
+              type="button"
+              data-category="${cat.id}"
+              class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-medium transition ${
+                isActive
+                  ? "bg-salt-50 dark:bg-salt-950/60 text-salt-700 dark:text-salt-300"
+                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              }"
+            >
+              <span class="truncate">${escapeHtml(cat.label)}</span>
+              <span class="text-xs tabular-nums ${isActive ? "text-salt-600 dark:text-salt-400 font-semibold" : "text-slate-400"}">${count}</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      // マイメニューのアクティブ状態同期
+      document.querySelectorAll("#desktopPersonalNav .nav-item").forEach((btn) => {
+        const active = btn.getAttribute("data-nav-view") === state.view;
+        btn.classList.toggle("bg-salt-50", active);
+        btn.classList.toggle("dark:bg-salt-950/60", active);
+        btn.classList.toggle("text-salt-700", active);
+        btn.classList.toggle("dark:text-salt-300", active);
+      });
+    }
+
+    /**
+     * ヘッダーおよび右サイドバーの認証UI描画
+     */
+    function renderAuthUI() {
+      const headerArea = document.getElementById("headerAuthArea");
+      const rightCard = document.getElementById("rightAccountCard");
+
+      if (state.isMember && state.authUser) {
+        const info = getCurrentMemberDisplay();
+        headerArea.innerHTML = `
+          <button
+            id="headerComposeBtn"
+            type="button"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>スレッド作成</span>
+          </button>
+          <button
+            id="headerProfileBtn"
+            type="button"
+            class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            title="アカウント設定を開く"
+          >
+            ${renderAvatar(info.displayName, info.photoURL, "w-7 h-7 text-xs")}
+            <span class="hidden sm:inline text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[100px] truncate">${escapeHtml(info.displayName)}</span>
+          </button>
+        `;
+
+        const providerLabel = info.provider === "google.com" ? "Googleアカウント連携" : "メールアカウント";
+        rightCard.innerHTML = `
+          <div class="flex items-center gap-3 mb-3">
+            ${renderAvatar(info.displayName, info.photoURL, "w-11 h-11 text-base")}
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(info.displayName)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 truncate">@${escapeHtml(info.handle)}</div>
+            </div>
+          </div>
+          <div class="mb-3 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-[11px] font-medium text-slate-600 dark:text-slate-300 flex items-center justify-between">
+            <span>${escapeHtml(providerLabel)}</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="rightOpenProfileBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              設定・編集
+            </button>
+            <button id="rightLogoutBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              ログアウト
+            </button>
+          </div>
+        `;
+
+        document.getElementById("headerComposeBtn")?.addEventListener("click", () => openThreadModal());
+        document.getElementById("headerProfileBtn")?.addEventListener("click", () => navigateTo("profile"));
+        document.getElementById("rightOpenProfileBtn")?.addEventListener("click", () => navigateTo("profile"));
+        document.getElementById("rightLogoutBtn")?.addEventListener("click", confirmAndLogout);
+      } else {
+        headerArea.innerHTML = `
+          <button
+            id="headerLoginBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            ログイン
+          </button>
+          <button
+            id="headerSignupBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+          >
+            新規登録
+          </button>
+        `;
+
+        rightCard.innerHTML = `
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-1">saltter掲示板に参加する</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3.5">
+            アカウント作成またはGoogleログインで、スレッドの作成・返信・いいね・ブックマークを利用できます。
+          </p>
+          <div class="space-y-2">
+            <button id="rightGoogleBtn" type="button" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-xs font-semibold text-slate-800 dark:text-slate-100 transition">
+              ${googleIconSvg("w-4 h-4")}
+              <span>Googleでログイン</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="rightLoginBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                ログイン
+              </button>
+              <button id="rightSignupBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-salt-600 hover:bg-salt-700 text-white transition">
+                新規登録
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("headerLoginBtn")?.addEventListener("click", () => openAuthModal("login"));
+        document.getElementById("headerSignupBtn")?.addEventListener("click", () => openAuthModal("signup"));
+        document.getElementById("rightLoginBtn")?.addEventListener("click", () => openAuthModal("login"));
+        document.getElementById("rightSignupBtn")?.addEventListener("click", () => openAuthModal("signup"));
+        document.getElementById("rightGoogleBtn")?.addEventListener("click", () => signInWithGoogle());
+      }
+    }
+
+    /**
+     * 画面遷移ヘルパー
+     */
+    function navigateTo(view, threadId = null) {
+      state.view = view;
+      if (view === "thread" && threadId) {
+        state.activeThreadId = threadId;
+        state.replyDraft = "";
+        state.replyToNumber = null;
+        state.highlightedPostNum = null;
+      } else if (view !== "thread") {
+        state.activeThreadId = null;
+      }
+      renderCategoryNav();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    /**
+     * フィルタ＆ソート済みスレッド一覧取得（JSメモリ内処理：Rule 2 準拠）
+     */
+    function getFilteredThreads(mode = "all") {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = [...state.threads];
+
+      if (mode === "bookmarks") {
+        list = list.filter((t) => state.bookmarks.has(t.id));
+      } else if (mode === "myposts") {
+        list = state.authUser ? list.filter((t) => t.authorId === state.authUser.uid) : [];
+      } else {
+        if (state.selectedCategory !== "all") {
+          list = list.filter((t) => t.category === state.selectedCategory);
+        }
+        if (state.selectedTag) {
+          list = list.filter((t) => Array.isArray(t.tags) && t.tags.includes(state.selectedTag));
+        }
+      }
+
+      if (q) {
+        list = list.filter((t) => {
+          const hay = [
+            t.title,
+            t.body,
+            t.authorName,
+            t.authorHandle,
+            Array.isArray(t.tags) ? t.tags.join(" ") : ""
+          ]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      list.sort((a, b) => {
+        // 固定スレッドは常に最上部
+        if (Boolean(a.isPinned) !== Boolean(b.isPinned)) {
+          return a.isPinned ? -1 : 1;
+        }
+        switch (state.sortBy) {
+          case "newest":
+            return toDateObj(b.createdAt) - toDateObj(a.createdAt);
+          case "likes":
+            return (b.likeCount || 0) - (a.likeCount || 0) || toDateObj(b.createdAt) - toDateObj(a.createdAt);
+          case "replies":
+            return (b.replyCount || 0) - (a.replyCount || 0) || toDateObj(b.createdAt) - toDateObj(a.createdAt);
+          case "lastReply":
+          default:
+            return toDateObj(b.lastReplyAt || b.createdAt) - toDateObj(a.lastReplyAt || a.createdAt);
+        }
+      });
+
+      return list;
+    }
+
+    /**
+     * スレッドに紐づく返信一覧取得（昇順ソート）
+     */
+    function getThreadReplies(threadId) {
+      return state.replies
+        .filter((r) => r.threadId === threadId)
+        .sort((a, b) => (a.replyNumber || 0) - (b.replyNumber || 0) || toDateObj(a.createdAt) - toDateObj(b.createdAt));
+    }
+
+    /**
+     * メイン領域の描画ディスパッチャ
+     */
+    function renderMain() {
+      renderCategoryNav();
+      const main = document.getElementById("mainContent");
+      switch (state.view) {
+        case "thread":
+          renderThreadDetail(main);
+          break;
+        case "bookmarks":
+          renderThreadListView(main, "bookmarks");
+          break;
+        case "myposts":
+          renderThreadListView(main, "myposts");
+          break;
+        case "profile":
+          renderProfileView(main);
+          break;
+        case "guide":
+          renderGuideView(main);
+          break;
+        case "list":
+        default:
+          renderThreadListView(main, "all");
+          break;
+      }
+    }
+
+    /**
+     * スレッド一覧画面描画
+     */
+    function renderThreadListView(container, mode = "all") {
+      const threads = getFilteredThreads(mode);
+      const isFiltered = state.searchQuery.trim() !== "" || state.selectedTag !== null;
+
+      let headingTitle = getCategoryMeta(state.selectedCategory).label;
+      let headingDesc = "saltterコミュニティの総合ディスカッション・情報交換掲示板";
+      if (mode === "bookmarks") {
+        headingTitle = "ブックマーク";
+        headingDesc = "後で見返すために保存したスレッドの一覧です。";
+      } else if (mode === "myposts") {
+        headingTitle = "自分の投稿";
+        headingDesc = "あなたが作成したスレッドを管理できます。";
+      } else if (state.selectedCategory === "saltter") {
+        headingDesc = "saltter本家（saltter.f5.si）に関する話題や機能リクエスト、連携の場。";
+      }
+
+      const mobilePillsHtml =
+        mode === "all"
+          ? `
+            <div class="lg:hidden -mx-4 px-4 mb-4 overflow-x-auto no-scrollbar">
+              <div class="flex items-center gap-2 w-max">
+                ${CATEGORIES.map((cat) => {
+                  const active = state.selectedCategory === cat.id;
+                  return `
+                    <button
+                      type="button"
+                      data-mobile-cat="${cat.id}"
+                      class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
+                        active
+                          ? "bg-salt-600 text-white border-salt-600"
+                          : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800"
+                      }"
+                    >
+                      ${escapeHtml(cat.label)}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+      let bodyHtml = "";
+
+      if ((mode === "bookmarks" || mode === "myposts") && !state.isMember) {
+        bodyHtml = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 sm:p-10 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">ログインが必要です</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+              ${mode === "bookmarks" ? "ブックマーク" : "自分の投稿一覧"}を表示するにはアカウントにログインしてください。
+            </p>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              <button type="button" data-open-auth="login" class="px-5 py-2.5 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-sm font-semibold transition">ログイン</button>
+              <button type="button" data-open-auth="signup" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">新規アカウント作成</button>
+            </div>
+          </div>
+        `;
+      } else if (state.loadingThreads) {
+        bodyHtml = Array.from({ length: 4 })
+          .map(
+            () => `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 animate-pulse">
+              <div class="flex items-center gap-2 mb-3">
+                <div class="h-5 w-16 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
+                <div class="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded"></div>
+              </div>
+              <div class="h-5 w-3/4 bg-slate-200 dark:bg-slate-800 rounded mb-2"></div>
+              <div class="h-4 w-full bg-slate-100 dark:bg-slate-800/70 rounded mb-1.5"></div>
+              <div class="h-4 w-2/3 bg-slate-100 dark:bg-slate-800/70 rounded"></div>
+            </div>
+          `
+          )
+          .join("");
+      } else if (threads.length === 0) {
+        bodyHtml = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-10 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">
+              ${isFiltered ? "条件に一致するスレッドはありません" : mode === "bookmarks" ? "ブックマークはまだありません" : "まだスレッドがありません"}
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+              ${
+                isFiltered
+                  ? "検索語やタグフィルタを変更してお試しください。"
+                  : mode === "bookmarks"
+                    ? "気になるスレッドの保存ボタンを押すとここに追加されます。"
+                    : "最初のスレッドを投稿して議論を始めましょう。"
+              }
+            </p>
+            ${
+              isFiltered
+                ? `<button type="button" id="resetFiltersBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">フィルタをクリア</button>`
+                : mode !== "bookmarks" && state.firebaseReady
+                  ? `<button type="button" id="emptyNewThreadBtn" class="px-5 py-2.5 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-sm font-semibold transition">新規スレッドを作成</button>`
+                  : ""
+            }
+          </div>
+        `;
+      } else {
+        bodyHtml = threads.map((t) => renderThreadCard(t)).join("");
+      }
+
+      container.innerHTML = `
+        ${mobilePillsHtml}
+        <section>
+          <!-- 一覧ヘッダー -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span>${escapeHtml(headingTitle)}</span>
+                  <span class="text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${threads.length}件</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(headingDesc)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label class="sr-only" for="sortSelect">並び替え</label>
+                <select
+                  id="sortSelect"
+                  class="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-transparent focus:border-salt-500 outline-none cursor-pointer"
+                >
+                  <option value="lastReply" ${state.sortBy === "lastReply" ? "selected" : ""}>最新返信順</option>
+                  <option value="newest" ${state.sortBy === "newest" ? "selected" : ""}>新着順</option>
+                  <option value="likes" ${state.sortBy === "likes" ? "selected" : ""}>いいね順</option>
+                  <option value="replies" ${state.sortBy === "replies" ? "selected" : ""}>返信数順</option>
+                </select>
+                <button
+                  id="inlineNewThreadBtn"
+                  type="button"
+                  class="xl:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-xs font-semibold transition"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>新規作成</span>
+                </button>
+              </div>
+            </div>
+
+            ${
+              state.selectedTag || state.searchQuery.trim()
+                ? `
+                  <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-slate-500 dark:text-slate-400">絞り込み中:</span>
+                    ${
+                      state.selectedTag
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-salt-50 dark:bg-salt-900/50 text-salt-700 dark:text-salt-300 font-medium">#${escapeHtml(state.selectedTag)}</span>`
+                        : ""
+                    }
+                    ${
+                      state.searchQuery.trim()
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">「${escapeHtml(state.searchQuery.trim())}」</span>`
+                        : ""
+                    }
+                    <button type="button" id="bannerClearFilterBtn" class="ml-auto text-salt-600 dark:text-salt-400 font-semibold hover:underline">
+                      すべて解除
+                    </button>
+                  </div>
+                `
+                : ""
+            }
+          </div>
+
+          <!-- スレッドカードリスト -->
+          <div class="space-y-3">
+            ${bodyHtml}
+          </div>
+        </section>
+      `;
+
+      // イベント登録
+      document.getElementById("sortSelect")?.addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderMain();
+      });
+      document.getElementById("inlineNewThreadBtn")?.addEventListener("click", () => openThreadModal());
+      document.getElementById("emptyNewThreadBtn")?.addEventListener("click", () => openThreadModal());
+      document.getElementById("resetFiltersBtn")?.addEventListener("click", clearFilters);
+      document.getElementById("bannerClearFilterBtn")?.addEventListener("click", clearFilters);
+
+      container.querySelectorAll("[data-mobile-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCategory = btn.getAttribute("data-mobile-cat");
+          state.view = "list";
+          renderMain();
+        });
+      });
+
+      container.querySelectorAll("[data-open-auth]").forEach((btn) => {
+        btn.addEventListener("click", () => openAuthModal(btn.getAttribute("data-open-auth")));
+      });
+
+      bindThreadCardEvents(container);
+    }
+
+    /**
+     * スレッドカード単体HTML
+     */
+    function renderThreadCard(t) {
+      const cat = getCategoryMeta(t.category);
+      const likedByMe = state.authUser && Array.isArray(t.likedBy) && t.likedBy.includes(state.authUser.uid);
+      const bookmarked = state.bookmarks.has(t.id);
+      const authorProfile = state.profiles[t.authorId];
+      const authorName = authorProfile?.displayName || t.authorName || "メンバー";
+      const authorPhoto = authorProfile?.photoURL || t.authorPhotoURL || null;
+      const authorHandle = authorProfile?.handle || t.authorHandle || "";
+      const excerpt = String(t.body || "").replace(/\s+/g, " ").trim().slice(0, 140);
+      const replyCount = state.replies.filter((r) => r.threadId === t.id).length || t.replyCount || 0;
+
+      return `
+        <article class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-salt-300 dark:hover:border-salt-800 rounded-2xl p-4 sm:p-5 shadow-sm transition group">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              ${
+                t.isPinned
+                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">固定</span>`
+                  : ""
+              }
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${cat.badge}">
+                ${escapeHtml(cat.label)}
+              </span>
+              <span class="text-xs text-slate-400 dark:text-slate-500 tabular-nums">
+                更新 ${escapeHtml(formatRelativeTime(t.lastReplyAt || t.createdAt))}
+              </span>
+            </div>
+            <button
+              type="button"
+              data-bookmark-thread="${escapeHtml(t.id)}"
+              class="p-1.5 rounded-lg transition ${
+                bookmarked
+                  ? "text-salt-600 dark:text-salt-400 bg-salt-50 dark:bg-salt-950/60"
+                  : "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600"
+              }"
+              title="${bookmarked ? "ブックマーク解除" : "ブックマークに保存"}"
+              aria-label="${bookmarked ? "ブックマーク解除" : "ブックマークに保存"}"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${bookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" data-open-thread="${escapeHtml(t.id)}" class="block w-full text-left focus:outline-none">
+            <h2 class="text-base sm:text-[17px] font-bold text-slate-900 dark:text-white group-hover:text-salt-600 dark:group-hover:text-salt-400 transition leading-snug mb-1.5 break-words">
+              ${escapeHtml(t.title)}
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed break-words">
+              ${escapeHtml(excerpt)}${(t.body || "").length > 140 ? "…" : ""}
+            </p>
+          </button>
+
+          ${
+            Array.isArray(t.tags) && t.tags.length > 0
+              ? `
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  ${t.tags
+                    .map(
+                      (tag) => `
+                        <button type="button" data-tag-click="${escapeHtml(tag)}" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-salt-50 hover:text-salt-700 dark:hover:bg-salt-900/50 dark:hover:text-salt-300 text-[11px] font-medium transition">
+                          #${escapeHtml(tag)}
+                        </button>
+                      `
+                    )
+                    .join("")}
+                </div>
+              `
+              : ""
+          }
+
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              ${renderAvatar(authorName, authorPhoto, "w-6 h-6 text-[10px]")}
+              <span class="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">${escapeHtml(authorName)}</span>
+              ${authorHandle ? `<span class="hidden sm:inline text-[11px] text-slate-400 truncate">@${escapeHtml(authorHandle)}</span>` : ""}
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-open-thread="${escapeHtml(t.id)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition tabular-nums"
+                title="返信一覧を見る"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>${replyCount}</span>
+              </button>
+              <button
+                type="button"
+                data-like-thread="${escapeHtml(t.id)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition tabular-nums ${
+                  likedByMe
+                    ? "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50"
+                    : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }"
+                title="${likedByMe ? "いいね解除" : "いいね"}"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${likedByMe ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+                <span>${t.likeCount || 0}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindThreadCardEvents(container) {
+      container.querySelectorAll("[data-open-thread]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigateTo("thread", btn.getAttribute("data-open-thread"));
+        });
+      });
+
+      container.querySelectorAll("[data-tag-click]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.selectedTag = btn.getAttribute("data-tag-click");
+          state.view = "list";
+          updateStatsAndTags();
+          renderMain();
+        });
+      });
+
+      container.querySelectorAll("[data-like-thread]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleThreadLike(btn.getAttribute("data-like-thread"));
+        });
+      });
+
+      container.querySelectorAll("[data-bookmark-thread]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleBookmark(btn.getAttribute("data-bookmark-thread"));
+        });
+      });
+    }
+
+    /**
+     * スレッド詳細画面描画（>>1 親投稿 + >>2..N タイムライン返信 + 投稿フォーム）
+     */
+    function renderThreadDetail(container) {
+      const thread = state.threads.find((t) => t.id === state.activeThreadId);
+      if (!thread) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">スレッドが見つかりません</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">削除されたか、存在しないスレッドです。</p>
+            <button type="button" id="backToListMissing" class="px-5 py-2.5 rounded-xl bg-salt-600 text-white text-sm font-semibold hover:bg-salt-700 transition">一覧に戻る</button>
+          </div>
+        `;
+        document.getElementById("backToListMissing")?.addEventListener("click", () => navigateTo("list"));
+        return;
+      }
+
+      const cat = getCategoryMeta(thread.category);
+      const replies = getThreadReplies(thread.id);
+      const isAuthor = state.isMember && state.authUser && state.authUser.uid === thread.authorId;
+      const likedByMe = state.authUser && Array.isArray(thread.likedBy) && thread.likedBy.includes(state.authUser.uid);
+      const bookmarked = state.bookmarks.has(thread.id);
+      const authorProfile = state.profiles[thread.authorId];
+      const authorName = authorProfile?.displayName || thread.authorName || "メンバー";
+      const authorHandle = authorProfile?.handle || thread.authorHandle || "";
+      const authorPhoto = authorProfile?.photoURL || thread.authorPhotoURL || null;
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <!-- 戻るナビ -->
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="backToListBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+              <span>一覧に戻る</span>
+            </button>
+            <button type="button" id="copyThreadInfoBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-salt-400 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>タイトル・IDをコピー</span>
+            </button>
+          </div>
+
+          <!-- 親投稿 (>>1) -->
+          <article id="post-num-1" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm transition ${state.highlightedPostNum === 1 ? "ring-2 ring-salt-500" : ""}">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-bold tabular-nums">&gt;&gt;1</span>
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${cat.badge}">${escapeHtml(cat.label)}</span>
+              ${thread.isPinned ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">固定</span>` : ""}
+              <span class="ml-auto text-xs text-slate-400 tabular-nums">${escapeHtml(formatDateTime(thread.createdAt))}</span>
+            </div>
+
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-4 break-words">
+              ${escapeHtml(thread.title)}
+            </h1>
+
+            <div class="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
+              ${renderAvatar(authorName, authorPhoto, "w-9 h-9 text-sm")}
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(authorName)}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 truncate">@${escapeHtml(authorHandle)}</div>
+              </div>
+              <button
+                type="button"
+                data-quote-post="1"
+                class="ml-auto px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              >
+                &gt;&gt;1 に返信
+              </button>
+            </div>
+
+            <div class="text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 break-words">
+              ${formatBodyText(thread.body)}
+            </div>
+
+            ${
+              Array.isArray(thread.tags) && thread.tags.length > 0
+                ? `
+                  <div class="flex flex-wrap gap-1.5 mt-5">
+                    ${thread.tags
+                      .map(
+                        (tag) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">#${escapeHtml(tag)}</span>`
+                      )
+                      .join("")}
+                  </div>
+                `
+                : ""
+            }
+
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="detailLikeBtn"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition tabular-nums ${
+                    likedByMe
+                      ? "bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900"
+                      : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  }"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${likedByMe ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                  </svg>
+                  <span>いいね ${thread.likeCount || 0}</span>
+                </button>
+                <button
+                  type="button"
+                  id="detailBookmarkBtn"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                    bookmarked
+                      ? "bg-salt-50 dark:bg-salt-950/60 text-salt-700 dark:text-salt-300 border-salt-200 dark:border-salt-800"
+                      : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  }"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${bookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                  </svg>
+                  <span>${bookmarked ? "保存済み" : "保存"}</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                ${
+                  isAuthor
+                    ? `
+                      <button type="button" id="editThreadBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">編集</button>
+                      <button type="button" id="deleteThreadBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">削除</button>
+                    `
+                    : `
+                      <button type="button" data-report-target="thread" data-report-id="${escapeHtml(thread.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition">通報</button>
+                    `
+                }
+              </div>
+            </div>
+          </article>
+
+          <!-- 返信ヘッダー -->
+          <div class="flex items-center justify-between px-1 pt-2">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>返信一覧</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-xs font-semibold tabular-nums text-slate-700 dark:text-slate-300">${replies.length}</span>
+            </h2>
+          </div>
+
+          <!-- 返信リスト -->
+          <div class="space-y-3">
+            ${
+              replies.length === 0
+                ? `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+                    まだ返信はありません。最初のコメントを投稿してみましょう。
+                  </div>
+                `
+                : replies
+                    .map((r) => {
+                      const rNum = r.replyNumber || 2;
+                      const rLiked = state.authUser && Array.isArray(r.likedBy) && r.likedBy.includes(state.authUser.uid);
+                      const rIsAuthor = state.isMember && state.authUser && state.authUser.uid === r.authorId;
+                      const rProfile = state.profiles[r.authorId];
+                      const rName = rProfile?.displayName || r.authorName || "メンバー";
+                      const rHandle = rProfile?.handle || r.authorHandle || "";
+                      const rPhoto = rProfile?.photoURL || r.authorPhotoURL || null;
+
+                      return `
+                        <article id="post-num-${rNum}" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm transition ${state.highlightedPostNum === rNum ? "ring-2 ring-salt-500" : ""}">
+                          <div class="flex items-center gap-2.5 mb-3">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold tabular-nums">&gt;&gt;${rNum}</span>
+                            ${renderAvatar(rName, rPhoto, "w-7 h-7 text-xs")}
+                            <div class="min-w-0 flex items-baseline gap-1.5 flex-wrap">
+                              <span class="text-sm font-semibold text-slate-900 dark:text-white truncate">${escapeHtml(rName)}</span>
+                              <span class="text-[11px] text-slate-400 truncate">@${escapeHtml(rHandle)}</span>
+                            </div>
+                            <span class="ml-auto text-[11px] text-slate-400 tabular-nums shrink-0">${escapeHtml(formatDateTime(r.createdAt))}</span>
+                          </div>
+
+                          <div class="text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 break-words pl-0 sm:pl-1">
+                            ${formatBodyText(r.body)}
+                          </div>
+
+                          <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                data-like-reply="${escapeHtml(r.id)}"
+                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition tabular-nums ${
+                                  rLiked
+                                    ? "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50"
+                                    : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                }"
+                              >
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${rLiked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                                </svg>
+                                <span>${r.likeCount || 0}</span>
+                              </button>
+                              <button
+                                type="button"
+                                data-quote-post="${rNum}"
+                                class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                              >
+                                返信
+                              </button>
+                            </div>
+                            <div class="flex items-center gap-1">
+                              ${
+                                rIsAuthor
+                                  ? `
+                                    <button type="button" data-edit-reply="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">編集</button>
+                                    <button type="button" data-delete-reply="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">削除</button>
+                                  `
+                                  : `
+                                    <button type="button" data-report-target="reply" data-report-id="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition">通報</button>
+                                  `
+                              }
+                            </div>
+                          </div>
+                        </article>
+                      `;
+                    })
+                    .join("")
+            }
+          </div>
+
+          <!-- 返信投稿フォーム -->
+          <section id="replyComposerCard" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">このスレッドに返信する</h3>
+            ${
+              state.isMember
+                ? `
+                  <form id="replyForm" class="space-y-3">
+                    <textarea
+                      id="replyTextarea"
+                      rows="4"
+                      maxlength="3000"
+                      placeholder="返信内容を入力してください（>>1 のようにアンカー指定、https:// のURL自動リンクに対応）"
+                      class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-950 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none resize-y transition"
+                    >${escapeHtml(state.replyDraft)}</textarea>
+                    <div class="flex items-center justify-between gap-3">
+                      <span id="replyCharCount" class="text-xs text-slate-400 tabular-nums">${state.replyDraft.length} / 3000</span>
+                      <button
+                        type="submit"
+                        id="submitReplyBtn"
+                        class="px-5 py-2.5 rounded-xl bg-salt-600 hover:bg-salt-700 disabled:opacity-50 text-white text-sm font-semibold transition shadow-sm"
+                      >
+                        返信を投稿
+                      </button>
+                    </div>
+                  </form>
+                `
+                : `
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                      返信を投稿するにはアカウント作成またはログインが必要です。
+                    </p>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-open-auth="login" class="px-4 py-2 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-xs font-semibold transition">ログイン</button>
+                      <button type="button" data-open-auth="signup" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 text-xs font-semibold transition">新規登録</button>
+                    </div>
+                  </div>
+                `
+            }
+          </section>
+        </div>
+      `;
+
+      // 詳細画面イベント
+      document.getElementById("backToListBtn")?.addEventListener("click", () => navigateTo("list"));
+      document.getElementById("copyThreadInfoBtn")?.addEventListener("click", () => {
+        copyToClipboard(`${thread.title} | saltter掲示板 (ID: ${thread.id})`, "スレッド情報をコピーしました");
+      });
+      document.getElementById("detailLikeBtn")?.addEventListener("click", () => toggleThreadLike(thread.id));
+      document.getElementById("detailBookmarkBtn")?.addEventListener("click", () => toggleBookmark(thread.id));
+      document.getElementById("editThreadBtn")?.addEventListener("click", () => openThreadModal(thread));
+      document.getElementById("deleteThreadBtn")?.addEventListener("click", () => confirmDeleteThread(thread));
+
+      container.querySelectorAll("[data-open-auth]").forEach((btn) => {
+        btn.addEventListener("click", () => openAuthModal(btn.getAttribute("data-open-auth")));
+      });
+
+      container.querySelectorAll("[data-anchor-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const num = parseInt(btn.getAttribute("data-anchor-jump"), 10);
+          jumpToPostNumber(num);
+        });
+      });
+
+      container.querySelectorAll("[data-quote-post]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!requireMember("返信")) return;
+          const num = btn.getAttribute("data-quote-post");
+          const textarea = document.getElementById("replyTextarea");
+          if (textarea) {
+            const prefix = `>>${num}\n`;
+            if (!textarea.value.includes(`>>${num}`)) {
+              textarea.value = prefix + textarea.value;
+            }
+            state.replyDraft = textarea.value;
+            state.replyToNumber = parseInt(num, 10);
+            document.getElementById("replyCharCount").textContent = `${textarea.value.length} / 3000`;
+            textarea.scrollIntoView({ behavior: "smooth", block: "center" });
+            textarea.focus();
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-like-reply]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleReplyLike(btn.getAttribute("data-like-reply")));
+      });
+
+      container.querySelectorAll("[data-edit-reply]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const reply = replies.find((r) => r.id === btn.getAttribute("data-edit-reply"));
+          if (reply) openEditReplyModal(reply);
+        });
+      });
+
+      container.querySelectorAll("[data-delete-reply]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const reply = replies.find((r) => r.id === btn.getAttribute("data-delete-reply"));
+          if (reply) confirmDeleteReply(thread, reply);
+        });
+      });
+
+      container.querySelectorAll("[data-report-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openReportModal(btn.getAttribute("data-report-target"), btn.getAttribute("data-report-id"));
+        });
+      });
+
+      const replyTextarea = document.getElementById("replyTextarea");
+      if (replyTextarea) {
+        replyTextarea.addEventListener("input", () => {
+          state.replyDraft = replyTextarea.value;
+          document.getElementById("replyCharCount").textContent = `${replyTextarea.value.length} / 3000`;
+        });
+      }
+
+      document.getElementById("replyForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        submitReply(thread);
+      });
+    }
+
+    function jumpToPostNumber(num) {
+      const target = document.getElementById(`post-num-${num}`);
+      if (!target) {
+        showToast(`>>${num} の投稿は見つかりませんでした`, "info");
+        return;
+      }
+      state.highlightedPostNum = num;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add("ring-2", "ring-salt-500");
+      setTimeout(() => {
+        target.classList.remove("ring-2", "ring-salt-500");
+      }, 2200);
+    }
+
+    /**
+     * プロフィール・アカウント設定画面
+     */
+    function renderProfileView(container) {
+      if (!state.isMember || !state.authUser) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-10 text-center">
+            <h1 class="text-lg font-bold text-slate-900 dark:text-white mb-2">アカウント設定</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+              プロフィール編集やUIDの確認を行うにはログインしてください。
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button type="button" data-open-auth="login" class="px-5 py-2.5 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-sm font-semibold transition">ログイン</button>
+              <button type="button" data-open-auth="signup" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">新規アカウント作成</button>
+            </div>
+          </div>
+        `;
+        container.querySelectorAll("[data-open-auth]").forEach((btn) => {
+          btn.addEventListener("click", () => openAuthModal(btn.getAttribute("data-open-auth")));
+        });
+        return;
+      }
+
+      const info = getCurrentMemberDisplay();
+      const myThreadsCount = state.threads.filter((t) => t.authorId === info.uid).length;
+      const myRepliesCount = state.replies.filter((r) => r.authorId === info.uid).length;
+      const providerText = info.provider === "google.com" ? "Googleログイン" : "メール / パスワード";
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-slate-100 dark:border-slate-800">
+              ${renderAvatar(info.displayName, info.photoURL, "w-16 h-16 text-2xl")}
+              <div class="min-w-0 flex-1">
+                <h1 class="text-xl font-bold text-slate-900 dark:text-white truncate">${escapeHtml(info.displayName)}</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">@${escapeHtml(info.handle)} ・ ${escapeHtml(providerText)}</p>
+                <div class="flex flex-wrap gap-4 mt-2 text-xs text-slate-600 dark:text-slate-400 tabular-nums">
+                  <span>作成スレッド: <strong class="text-slate-900 dark:text-white">${myThreadsCount}</strong></span>
+                  <span>返信数: <strong class="text-slate-900 dark:text-white">${myRepliesCount}</strong></span>
+                  <span>ブックマーク: <strong class="text-slate-900 dark:text-white">${state.bookmarks.size}</strong></span>
+                </div>
+              </div>
+              <button type="button" id="profileLogoutBtn" class="self-start sm:self-center px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                ログアウト
+              </button>
+            </div>
+
+            <!-- ユーザーID（完全表示） -->
+            <div class="mb-6 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                ユーザーID（Firebase UID）
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <code class="text-xs font-mono text-slate-800 dark:text-slate-200 break-all">${escapeHtml(info.uid)}</code>
+                <button type="button" id="copyUidBtn" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-salt-400 transition">
+                  コピー
+                </button>
+              </div>
+            </div>
+
+            <!-- プロフィール編集フォーム -->
+            <form id="profileForm" class="space-y-4">
+              <div>
+                <label for="profDisplayName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">表示名（必須・40文字以内）</label>
+                <input id="profDisplayName" type="text" required maxlength="40" value="${escapeHtml(info.displayName)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="profHandle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">ユーザーハンドル（英数字・_ の3〜20文字）</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">@</span>
+                    <input id="profHandle" type="text" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" value="${escapeHtml(info.handle)}" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+                  </div>
+                </div>
+                <div>
+                  <label for="profSaltterId" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">saltter本家 ID（任意）</label>
+                  <input id="profSaltterId" type="text" maxlength="40" placeholder="例: saltter.f5.si のID" value="${escapeHtml(info.saltterId)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+                </div>
+              </div>
+              <div>
+                <label for="profBio" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">自己紹介（300文字以内）</label>
+                <textarea id="profBio" rows="3" maxlength="300" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none resize-y">${escapeHtml(info.bio)}</textarea>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" id="saveProfileBtn" class="px-5 py-2.5 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-sm font-semibold transition shadow-sm">
+                  変更を保存
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("copyUidBtn")?.addEventListener("click", () => {
+        copyToClipboard(info.uid, "ユーザーIDをコピーしました");
+      });
+      document.getElementById("profileLogoutBtn")?.addEventListener("click", confirmAndLogout);
+      document.getElementById("profileForm")?.addEventListener("submit", saveProfile);
+    }
+
+    /**
+     * 利用ガイド・コミュニティ規約画面
+     */
+    function renderGuideView(container) {
+      container.innerHTML = `
+        <article class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-8 shadow-sm space-y-6">
+          <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+            <h1 class="text-xl font-bold text-slate-900 dark:text-white">saltter掲示板 利用ガイド・規約</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              saltter（saltter.f5.si）の姉妹コミュニティを安全・快適に運用するための指針です。
+            </p>
+          </div>
+
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">1. 基本機能と書き方</h2>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5 space-y-1.5">
+              <li>閲覧はゲスト状態でも可能ですが、スレッド作成・返信・いいね・ブックマーク・通報にはアカウント登録（メール／パスワード）またはGoogleログインが必要です。</li>
+              <li>本文中に <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">&gt;&gt;1</code> のように記載すると、該当番号の投稿へジャンプするアンカーリンクが自動生成されます。</li>
+              <li><code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">https://</code> または <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">http://</code> から始まるURLは安全に自動リンク化されます。</li>
+              <li>自分が作成したスレッドおよび返信は後から編集・削除できます。</li>
+            </ul>
+          </section>
+
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">2. コミュニティガイドライン（禁止事項）</h2>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5 space-y-1.5">
+              <li>他者への誹謗中傷、脅迫、プライバシー情報（住所・電話番号等）の無断公開。</li>
+              <li>法令に違反する内容、または危険・違法な行為を助長する投稿。</li>
+              <li>同一内容の連投（スパム）、過度な宣伝行為、なりすまし。</li>
+              <li>不正なスクリプトの送信やサービスの正常な運営を妨害する行為。</li>
+            </ul>
+          </section>
+
+          <section class="space-y-2">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">3. 運営・データ取り扱いについて</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              本掲示板の認証および投稿データは Google Firebase（Authentication / Cloud Firestore）によってリアルタイム管理されます。ルール違反が疑われる投稿を発見した場合は、各投稿の「通報」ボタンよりお知らせください。
+            </p>
+          </section>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3">
+            <button type="button" id="guideBackBtn" class="px-4 py-2 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-sm font-semibold transition">掲示板トップへ</button>
+            <a href="https://saltter.f5.si" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">
+              saltter本家（saltter.f5.si）を開く
+            </a>
+          </div>
+        </article>
+      `;
+
+      document.getElementById("guideBackBtn")?.addEventListener("click", () => navigateTo("list"));
+    }
+
+    /**
+     * =========================================================================
+     * モーダルUI制御（alert / confirm 不使用）
+     * =========================================================================
+     */
+    function openModal(html, maxWidthClass = "max-w-lg") {
+      const root = document.getElementById("modalRoot");
+      const card = document.getElementById("modalCard");
+      card.className = `w-full ${maxWidthClass} bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-auto`;
+      card.innerHTML = html;
+      root.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeModal() {
+      const root = document.getElementById("modalRoot");
+      root.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function googleIconSvg(sizeClass = "w-4 h-4") {
+      return `
+        <svg class="${sizeClass}" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * 認証モーダル（ログイン / 新規アカウント作成 / パスワード再設定）
+     */
+    function openAuthModal(initialTab = "login", notice = "") {
+      const render = (tab, errorText = "") => {
+        const isLogin = tab === "login";
+        const isSignup = tab === "signup";
+        const isReset = tab === "reset";
+
+        openModal(`
+          <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white">
+                  ${isLogin ? "ログイン" : isSignup ? "アカウント作成" : "パスワード再設定"}
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">saltter掲示板 会員認証</p>
+              </div>
+              <button type="button" id="modalCloseBtn" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="閉じる">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+
+            ${notice ? `<div class="mb-4 px-3.5 py-2.5 rounded-xl bg-salt-50 dark:bg-salt-950/50 border border-salt-200 dark:border-salt-800 text-xs text-salt-800 dark:text-salt-200">${escapeHtml(notice)}</div>` : ""}
+            ${errorText ? `<div class="mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs text-rose-700 dark:text-rose-300 leading-relaxed">${escapeHtml(errorText)}</div>` : ""}
+
+            ${
+              !isReset
+                ? `
+                  <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
+                    <button type="button" id="tabLoginBtn" class="py-2 text-xs font-semibold rounded-lg transition ${isLogin ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm" : "text-slate-500 dark:text-slate-400"}">ログイン</button>
+                    <button type="button" id="tabSignupBtn" class="py-2 text-xs font-semibold rounded-lg transition ${isSignup ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm" : "text-slate-500 dark:text-slate-400"}">新規登録</button>
+                  </div>
+
+                  <button type="button" id="modalGoogleBtn" class="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-sm font-semibold text-slate-800 dark:text-slate-100 transition mb-4">
+                    ${googleIconSvg("w-4 h-4")}
+                    <span>Googleアカウントで${isSignup ? "登録・" : ""}ログイン</span>
+                  </button>
+
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div>
+                    <span class="text-[11px] font-medium text-slate-400">またはメールアドレスで</span>
+                    <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div>
+                  </div>
+                `
+                : ""
+            }
+
+            <form id="authModalForm" class="space-y-3.5">
+              ${
+                isSignup
+                  ? `
+                    <div>
+                      <label for="authDisplayName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">表示名</label>
+                      <input id="authDisplayName" type="text" required maxlength="40" placeholder="例: 山田 太郎" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+                    </div>
+                    <div>
+                      <label for="authHandle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ハンドルID（英数字と _ のみ・3〜20文字）</label>
+                      <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">@</span>
+                        <input id="authHandle" type="text" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" placeholder="saltter_user" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+                      </div>
+                    </div>
+                  `
+                  : ""
+              }
+              <div>
+                <label for="authEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">メールアドレス</label>
+                <input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+              </div>
+              ${
+                !isReset
+                  ? `
+                    <div>
+                      <label for="authPassword" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">パスワード${isSignup ? "（6文字以上）" : ""}</label>
+                      <input id="authPassword" type="password" required minlength="6" autocomplete="${isSignup ? "new-password" : "current-password"}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+                    </div>
+                  `
+                  : ""
+              }
+              ${
+                isSignup
+                  ? `
+                    <div>
+                      <label for="authPasswordConfirm" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">パスワード（確認用）</label>
+                      <input id="authPasswordConfirm" type="password" required minlength="6" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+                    </div>
+                  `
+                  : ""
+              }
+
+              <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-salt-600 hover:bg-salt-700 disabled:opacity-50 text-white text-sm font-semibold transition shadow-sm mt-2">
+                ${isLogin ? "ログイン" : isSignup ? "アカウントを作成" : "再設定メールを送信"}
+              </button>
+            </form>
+
+            <div class="mt-4 text-center text-xs">
+              ${
+                isLogin
+                  ? `<button type="button" id="toResetBtn" class="text-slate-500 dark:text-slate-400 hover:text-salt-600 dark:hover:text-salt-400 hover:underline">パスワードをお忘れの方はこちら</button>`
+                  : isReset
+                    ? `<button type="button" id="backLoginBtn" class="text-slate-500 dark:text-slate-400 hover:text-salt-600 dark:hover:text-salt-400 hover:underline">ログイン画面に戻る</button>`
+                    : `<p class="text-[11px] text-slate-400">アカウントを作成することで、利用ガイド・規約に同意したものとみなします。</p>`
+              }
+            </div>
+          </div>
+        `, "max-w-md");
+
+        document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
+        document.getElementById("tabLoginBtn")?.addEventListener("click", () => render("login"));
+        document.getElementById("tabSignupBtn")?.addEventListener("click", () => render("signup"));
+        document.getElementById("toResetBtn")?.addEventListener("click", () => render("reset"));
+        document.getElementById("backLoginBtn")?.addEventListener("click", () => render("login"));
+        document.getElementById("modalGoogleBtn")?.addEventListener("click", async () => {
+          await signInWithGoogle((msg) => render(tab, msg));
+        });
+
+        document.getElementById("authModalForm")?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!state.firebaseReady) {
+            render(tab, "Firebase設定が未完了のため認証を実行できません。");
+            return;
+          }
+          const btn = document.getElementById("authSubmitBtn");
+          btn.disabled = true;
+
+          try {
+            const email = document.getElementById("authEmail").value.trim();
+
+            if (isReset) {
+              await sendPasswordResetEmail(auth, email);
+              closeModal();
+              showToast("パスワード再設定メールを送信しました", "success");
+              return;
+            }
+
+            const password = document.getElementById("authPassword").value;
+
+            if (isLogin) {
+              await signInWithEmailAndPassword(auth, email, password);
+              closeModal();
+              showToast("ログインしました", "success");
+            } else {
+              const displayName = document.getElementById("authDisplayName").value.trim();
+              const handle = document.getElementById("authHandle").value.trim();
+              const confirm = document.getElementById("authPasswordConfirm").value;
+
+              if (password !== confirm) {
+                btn.disabled = false;
+                render("signup", "確認用パスワードが一致しません。");
+                return;
+              }
+              if (!/^[a-zA-Z0-9_]{3,20}$/.test(handle)) {
+                btn.disabled = false;
+                render("signup", "ハンドルIDは半角英数字とアンダースコア（_）の3〜20文字で入力してください。");
+                return;
+              }
+
+              state.pendingSignup = { displayName, handle };
+              const cred = await createUserWithEmailAndPassword(auth, email, password);
+              await updateProfile(cred.user, { displayName });
+              await ensureMemberProfile(cred.user, { displayName, handle });
+              state.pendingSignup = null;
+              closeModal();
+              showToast("アカウントを作成しました", "success");
+            }
+          } catch (err) {
+            state.pendingSignup = null;
+            console.error("認証エラー:", err);
+            btn.disabled = false;
+            render(tab, translateAuthError(err));
+          }
+        });
+      };
+
+      render(initialTab);
+    }
+
+    /**
+     * Google ログイン
+     */
+    async function signInWithGoogle(onErrorModal = null) {
+      if (!state.firebaseReady) {
+        showToast("Firebase設定が未完了のためログインできません", "error");
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        await signInWithPopup(auth, provider);
+        closeModal();
+        showToast("Googleアカウントでログインしました", "success");
+      } catch (err) {
+        console.error("Googleログインエラー:", err);
+        const msg = translateAuthError(err);
+        if (typeof onErrorModal === "function") {
+          onErrorModal(msg);
+        } else {
+          showToast(msg, "error");
+        }
+      }
+    }
+
+    /**
+     * ログアウト確認モーダル
+     */
+    function confirmAndLogout() {
+      openModal(`
+        <div class="p-6">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">ログアウトの確認</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">現在のアカウントからログアウトします。閲覧はゲストとして継続できます。</p>
+          <div class="flex justify-end gap-2.5">
+            <button type="button" id="cancelLogoutBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">キャンセル</button>
+            <button type="button" id="execLogoutBtn" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition">ログアウト</button>
+          </div>
+        </div>
+      `, "max-w-sm");
+
+      document.getElementById("cancelLogoutBtn")?.addEventListener("click", closeModal);
+      document.getElementById("execLogoutBtn")?.addEventListener("click", async () => {
+        closeModal();
+        try {
+          unsubscribePrivateListeners();
+          await signOut(auth);
+          // 厳格な読み取りルール維持のため匿名閲覧セッションを静かに再確立
+          await signInAnonymously(auth);
+          showToast("ログアウトしました", "info");
+          if (state.view === "profile") navigateTo("list");
+        } catch (err) {
+          console.error("ログアウトエラー:", err);
+          showToast("ログアウト処理に失敗しました", "error");
+        }
+      });
+    }
+
+    /**
+     * スレッド作成・編集モーダル
+     */
+    function openThreadModal(editingThread = null) {
+      if (!requireMember(editingThread ? "スレッドの編集" : "スレッドの作成")) return;
+      const isEdit = Boolean(editingThread);
+      const initialTags = isEdit && Array.isArray(editingThread.tags) ? editingThread.tags.join(", ") : "";
+
+      openModal(`
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">${isEdit ? "スレッドを編集" : "新規スレッドを作成"}</h2>
+            <button type="button" id="modalCloseBtn" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="閉じる">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <form id="threadForm" class="space-y-4">
+            <div>
+              <label for="threadCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">カテゴリ</label>
+              <select id="threadCategory" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 outline-none">
+                ${POST_CATEGORIES.map(
+                  (c) => `<option value="${c.id}" ${(isEdit ? editingThread.category : state.selectedCategory === "all" ? "general" : state.selectedCategory) === c.id ? "selected" : ""}>${escapeHtml(c.label)}</option>`
+                ).join("")}
+              </select>
+            </div>
+            <div>
+              <label for="threadTitle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">タイトル（100文字以内）</label>
+              <input id="threadTitle" type="text" required maxlength="100" placeholder="わかりやすく簡潔なタイトルを入力" value="${isEdit ? escapeHtml(editingThread.title) : ""}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+            </div>
+            <div>
+              <label for="threadTags" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">タグ（任意・カンマ区切り・最大5個）</label>
+              <input id="threadTags" type="text" placeholder="例: 雑談, 質問, 開発" value="${escapeHtml(initialTags)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none">
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="threadBody" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">本文（5000文字以内）</label>
+                <span id="threadBodyCount" class="text-[11px] text-slate-400 tabular-nums">${isEdit ? (editingThread.body || "").length : 0} / 5000</span>
+              </div>
+              <textarea id="threadBody" rows="6" required maxlength="5000" placeholder="スレッドの内容を入力してください" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 focus:ring-2 focus:ring-salt-500/20 outline-none resize-y">${isEdit ? escapeHtml(editingThread.body) : ""}</textarea>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-2">
+              <button type="button" id="cancelThreadBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">キャンセル</button>
+              <button type="submit" id="submitThreadBtn" class="px-5 py-2.5 rounded-xl bg-salt-600 hover:bg-salt-700 disabled:opacity-50 text-white text-sm font-semibold transition shadow-sm">
+                ${isEdit ? "更新する" : "スレッドを投稿"}
+              </button>
+            </div>
+          </form>
+        </div>
+      `, "max-w-xl");
+
+      const bodyEl = document.getElementById("threadBody");
+      bodyEl?.addEventListener("input", () => {
+        document.getElementById("threadBodyCount").textContent = `${bodyEl.value.length} / 5000`;
+      });
+
+      document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
+      document.getElementById("cancelThreadBtn")?.addEventListener("click", closeModal);
+      document.getElementById("threadForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("submitThreadBtn");
+        btn.disabled = true;
+
+        const title = document.getElementById("threadTitle").value.trim();
+        const body = document.getElementById("threadBody").value.trim();
+        const category = document.getElementById("threadCategory").value;
+        const tags = document
+          .getElementById("threadTags")
+          .value.split(/[,、\s]+/)
+          .map((s) => s.trim().replace(/^#/, "").slice(0, 20))
+          .filter(Boolean)
+          .slice(0, 5);
+        const uniqueTags = [...new Set(tags)];
+
+        if (!title || !body) {
+          btn.disabled = false;
+          showToast("タイトルと本文を入力してください", "error");
+          return;
+        }
+
+        try {
+          if (isEdit) {
+            await updateDoc(doc(getThreadsCol(), editingThread.id), {
+              title,
+              body,
+              category,
+              tags: uniqueTags,
+              updatedAt: serverTimestamp()
+            });
+            closeModal();
+            showToast("スレッドを更新しました", "success");
+          } else {
+            const author = getCurrentMemberDisplay();
+            const docRef = await addDoc(getThreadsCol(), {
+              title,
+              body,
+              category,
+              tags: uniqueTags,
+              authorId: author.uid,
+              authorName: author.displayName,
+              authorHandle: author.handle,
+              authorPhotoURL: sanitizeUrl(author.photoURL) || null,
+              replyCount: 0,
+              likeCount: 0,
+              likedBy: [],
+              isPinned: false,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+              lastReplyAt: serverTimestamp(),
+              lastReplyAuthor: author.displayName
+            });
+            updateDoc(doc(getProfilesCol(), author.uid), {
+              postCount: increment(1),
+              updatedAt: serverTimestamp()
+            }).catch((err) => console.warn("投稿数更新をスキップ:", err));
+            closeModal();
+            showToast("スレッドを作成しました", "success");
+            navigateTo("thread", docRef.id);
+          }
+        } catch (err) {
+          console.error("スレッド保存エラー:", err);
+          btn.disabled = false;
+          showToast(`保存に失敗しました: ${err?.code || "エラー"}`, "error");
+        }
+      });
+    }
+
+    /**
+     * スレッド削除確認モーダル
+     */
+    function confirmDeleteThread(thread) {
+      if (!requireMember("スレッド削除")) return;
+      openModal(`
+        <div class="p-6">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">スレッドを削除しますか？</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">「${escapeHtml(thread.title)}」を削除します。この操作は取り消せません。</p>
+          <div class="flex justify-end gap-2.5">
+            <button type="button" id="cancelDelBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">キャンセル</button>
+            <button type="button" id="execDelBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">削除する</button>
+          </div>
+        </div>
+      `, "max-w-sm");
+
+      document.getElementById("cancelDelBtn")?.addEventListener("click", closeModal);
+      document.getElementById("execDelBtn")?.addEventListener("click", async () => {
+        try {
+          await deleteDoc(doc(getThreadsCol(), thread.id));
+          closeModal();
+          showToast("スレッドを削除しました", "info");
+          navigateTo("list");
+        } catch (err) {
+          console.error("スレッド削除エラー:", err);
+          showToast("削除に失敗しました", "error");
+        }
+      });
+    }
+
+    /**
+     * 返信投稿
+     */
+    async function submitReply(thread) {
+      if (!requireMember("返信の投稿")) return;
+      const body = state.replyDraft.trim();
+      if (!body) {
+        showToast("返信内容を入力してください", "error");
+        return;
+      }
+      if (body.length > 3000) {
+        showToast("返信は3000文字以内で入力してください", "error");
+        return;
+      }
+      const btn = document.getElementById("submitReplyBtn");
+      if (btn) btn.disabled = true;
+
+      try {
+        const author = getCurrentMemberDisplay();
+        const existingReplies = getThreadReplies(thread.id);
+        const maxNum = existingReplies.reduce((acc, r) => Math.max(acc, r.replyNumber || 1), 1);
+        const nextNum = maxNum + 1;
+
+        await addDoc(getRepliesCol(), {
+          threadId: thread.id,
+          replyNumber: nextNum,
+          body,
+          replyToNumber: state.replyToNumber || null,
+          authorId: author.uid,
+          authorName: author.displayName,
+          authorHandle: author.handle,
+          authorPhotoURL: sanitizeUrl(author.photoURL) || null,
+          likeCount: 0,
+          likedBy: [],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+        await updateDoc(doc(getThreadsCol(), thread.id), {
+          replyCount: increment(1),
+          lastReplyAt: serverTimestamp(),
+          lastReplyAuthor: author.displayName
+        });
+
+        updateDoc(doc(getProfilesCol(), author.uid), {
+          postCount: increment(1),
+          updatedAt: serverTimestamp()
+        }).catch((err) => console.warn("投稿数更新をスキップ:", err));
+
+        state.replyDraft = "";
+        state.replyToNumber = null;
+        showToast(`>>${nextNum} に返信を投稿しました`, "success");
+      } catch (err) {
+        console.error("返信投稿エラー:", err);
+        if (btn) btn.disabled = false;
+        showToast(`返信に失敗しました: ${err?.code || "エラー"}`, "error");
+      }
+    }
+
+    /**
+     * 返信編集モーダル
+     */
+    function openEditReplyModal(reply) {
+      if (!requireMember("返信の編集")) return;
+      openModal(`
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">&gt;&gt;${reply.replyNumber || 2} の返信を編集</h2>
+            <button type="button" id="modalCloseBtn" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="閉じる">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <form id="editReplyForm" class="space-y-4">
+            <textarea id="editReplyBody" rows="5" required maxlength="3000" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 outline-none resize-y">${escapeHtml(reply.body)}</textarea>
+            <div class="flex justify-end gap-2.5">
+              <button type="button" id="cancelEditReplyBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">キャンセル</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-salt-600 hover:bg-salt-700 text-white text-sm font-semibold transition">保存する</button>
+            </div>
+          </form>
+        </div>
+      `, "max-w-lg");
+
+      document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
+      document.getElementById("cancelEditReplyBtn")?.addEventListener("click", closeModal);
+      document.getElementById("editReplyForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const body = document.getElementById("editReplyBody").value.trim();
+        if (!body) return;
+        try {
+          await updateDoc(doc(getRepliesCol(), reply.id), {
+            body,
+            updatedAt: serverTimestamp()
+          });
+          closeModal();
+          showToast("返信を更新しました", "success");
+        } catch (err) {
+          console.error("返信更新エラー:", err);
+          showToast("更新に失敗しました", "error");
+        }
+      });
+    }
+
+    /**
+     * 返信削除確認モーダル
+     */
+    function confirmDeleteReply(thread, reply) {
+      if (!requireMember("返信削除")) return;
+      openModal(`
+        <div class="p-6">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">&gt;&gt;${reply.replyNumber || 2} の返信を削除しますか？</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">この操作は取り消せません。</p>
+          <div class="flex justify-end gap-2.5">
+            <button type="button" id="cancelDelRBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">キャンセル</button>
+            <button type="button" id="execDelRBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">削除する</button>
+          </div>
+        </div>
+      `, "max-w-sm");
+
+      document.getElementById("cancelDelRBtn")?.addEventListener("click", closeModal);
+      document.getElementById("execDelRBtn")?.addEventListener("click", async () => {
+        try {
+          await deleteDoc(doc(getRepliesCol(), reply.id));
+          if ((thread.replyCount || 0) > 0) {
+            updateDoc(doc(getThreadsCol(), thread.id), {
+              replyCount: increment(-1),
+              lastReplyAt: serverTimestamp(),
+              lastReplyAuthor: thread.lastReplyAuthor || thread.authorName || "メンバー"
+            }).catch((err) => console.warn("返信数更新をスキップ:", err));
+          }
+          closeModal();
+          showToast("返信を削除しました", "info");
+        } catch (err) {
+          console.error("返信削除エラー:", err);
+          showToast("削除に失敗しました", "error");
+        }
+      });
+    }
+
+    /**
+     * いいね切替（スレッド／返信）
+     */
+    async function toggleThreadLike(threadId) {
+      if (!requireMember("いいね")) return;
+      const thread = state.threads.find((t) => t.id === threadId);
+      if (!thread) return;
+      const uid = state.authUser.uid;
+      const liked = Array.isArray(thread.likedBy) && thread.likedBy.includes(uid);
+      try {
+        await updateDoc(doc(getThreadsCol(), threadId), {
+          likedBy: liked ? arrayRemove(uid) : arrayUnion(uid),
+          likeCount: increment(liked ? -1 : 1)
+        });
+      } catch (err) {
+        console.error("スレッドいいねエラー:", err);
+        showToast("いいねの更新に失敗しました", "error");
+      }
+    }
+
+    async function toggleReplyLike(replyId) {
+      if (!requireMember("いいね")) return;
+      const reply = state.replies.find((r) => r.id === replyId);
+      if (!reply) return;
+      const uid = state.authUser.uid;
+      const liked = Array.isArray(reply.likedBy) && reply.likedBy.includes(uid);
+      try {
+        await updateDoc(doc(getRepliesCol(), replyId), {
+          likedBy: liked ? arrayRemove(uid) : arrayUnion(uid),
+          likeCount: increment(liked ? -1 : 1)
+        });
+      } catch (err) {
+        console.error("返信いいねエラー:", err);
+        showToast("いいねの更新に失敗しました", "error");
+      }
+    }
+
+    /**
+     * ブックマーク切替（プライベートデータ領域に保存）
+     */
+    async function toggleBookmark(threadId) {
+      if (!requireMember("ブックマーク")) return;
+      const thread = state.threads.find((t) => t.id === threadId);
+      if (!thread) return;
+      const bmRef = doc(getBookmarksCol(state.authUser.uid), threadId);
+      try {
+        if (state.bookmarks.has(threadId)) {
+          await deleteDoc(bmRef);
+          showToast("ブックマークを解除しました", "info");
+        } else {
+          await setDoc(bmRef, {
+            threadId,
+            title: String(thread.title || "").slice(0, 100),
+            createdAt: serverTimestamp()
+          });
+          showToast("ブックマークに保存しました", "success");
+        }
+      } catch (err) {
+        console.error("ブックマーク操作エラー:", err);
+        showToast("ブックマークの更新に失敗しました", "error");
+      }
+    }
+
+    /**
+     * 通報モーダル
+     */
+    function openReportModal(targetType, targetId) {
+      if (!requireMember("通報")) return;
+      openModal(`
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">投稿を通報</h2>
+            <button type="button" id="modalCloseBtn" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="閉じる">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <form id="reportForm" class="space-y-4">
+            <p class="text-xs text-slate-500 dark:text-slate-400">問題がある理由を具体的に入力してください。運営の確認に利用されます。</p>
+            <textarea id="reportReason" rows="4" required maxlength="500" placeholder="例: 誹謗中傷、スパム行為、個人情報を含む投稿 など" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:border-salt-500 outline-none resize-y"></textarea>
+            <div class="flex justify-end gap-2.5">
+              <button type="button" id="cancelReportBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">キャンセル</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">送信する</button>
+            </div>
+          </form>
+        </div>
+      `, "max-w-md");
+
+      document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
+      document.getElementById("cancelReportBtn")?.addEventListener("click", closeModal);
+      document.getElementById("reportForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const reason = document.getElementById("reportReason").value.trim();
+        if (!reason) return;
+        try {
+          await addDoc(getReportsCol(), {
+            targetType,
+            targetId,
+            reason,
+            reporterId: state.authUser.uid,
+            createdAt: serverTimestamp()
+          });
+          closeModal();
+          showToast("通報を送信しました。ご協力ありがとうございます。", "success");
+        } catch (err) {
+          console.error("通報送信エラー:", err);
+          showToast("通報の送信に失敗しました", "error");
+        }
+      });
+    }
+
+    /**
+     * プロフィール保存
+     */
+    async function saveProfile(e) {
+      e.preventDefault();
+      if (!requireMember("プロフィール編集")) return;
+      const btn = document.getElementById("saveProfileBtn");
+      btn.disabled = true;
+
+      const displayName = document.getElementById("profDisplayName").value.trim();
+      const handle = document.getElementById("profHandle").value.trim();
+      const saltterId = document.getElementById("profSaltterId").value.trim();
+      const bio = document.getElementById("profBio").value.trim();
+
+      if (!displayName || !/^[a-zA-Z0-9_]{3,20}$/.test(handle)) {
+        btn.disabled = false;
+        showToast("表示名とハンドルIDの形式を確認してください", "error");
+        return;
+      }
+
+      try {
+        await updateProfile(state.authUser, { displayName });
+        await updateDoc(doc(getProfilesCol(), state.authUser.uid), {
+          displayName,
+          handle,
+          saltterId,
+          bio,
+          updatedAt: serverTimestamp()
+        });
+        showToast("プロフィールを保存しました", "success");
+      } catch (err) {
+        console.error("プロフィール保存エラー:", err);
+        showToast("保存に失敗しました", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /**
+     * 検索・フィルタ初期化
+     */
+    function clearFilters() {
+      state.searchQuery = "";
+      state.selectedTag = null;
+      document.getElementById("desktopSearchInput").value = "";
+      document.getElementById("mobileSearchInput").value = "";
+      updateStatsAndTags();
+      renderMain();
+    }
+
+    /**
+     * グローバルイベント初期化
+     */
+    function bindGlobalEvents() {
+      // システムテーマ検出
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(prefersDark ? "dark" : "light", false);
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark", true);
+      });
+
+      document.getElementById("brandHomeBtn").addEventListener("click", () => {
+        state.selectedCategory = "all";
+        clearFilters();
+        navigateTo("list");
+      });
+
+      document.getElementById("rightNewThreadBtn").addEventListener("click", () => openThreadModal());
+      document.getElementById("clearTagFilterBtn").addEventListener("click", () => {
+        state.selectedTag = null;
+        updateStatsAndTags();
+        renderMain();
+      });
+
+      // 注目タグクリック（イベント委任）
+      document.getElementById("popularTagsArea").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tag-filter]");
+        if (!btn) return;
+        const tag = btn.getAttribute("data-tag-filter");
+        state.selectedTag = state.selectedTag === tag ? null : tag;
+        state.view = "list";
+        updateStatsAndTags();
+        renderMain();
+      });
+
+      // 左サイドバーカテゴリ（イベント委任）
+      document.getElementById("desktopCategoryNav").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-category]");
+        if (!btn) return;
+        state.selectedCategory = btn.getAttribute("data-category");
+        navigateTo("list");
+      });
+
+      // 左サイドバーパーソナルメニュー
+      document.querySelectorAll("#desktopPersonalNav .nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigateTo(btn.getAttribute("data-nav-view"));
+        });
+      });
+
+      // モバイル下部ナビ
+      document.querySelectorAll("[data-mobile-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-mobile-nav");
+          if (target === "compose") {
+            openThreadModal();
+          } else if (target === "home") {
+            navigateTo("list");
+          } else if (target === "account") {
+            navigateTo("profile");
+          } else {
+            navigateTo(target);
+          }
+        });
+      });
+
+      // 検索入力の同期（デスクトップ・モバイル）
+      const desktopSearch = document.getElementById("desktopSearchInput");
+      const mobileSearch = document.getElementById("mobileSearchInput");
+      const handleSearch = (val) => {
+        state.searchQuery = val;
+        if (desktopSearch.value !== val) desktopSearch.value = val;
+        if (mobileSearch.value !== val) mobileSearch.value = val;
+        if (state.view === "thread" || state.view === "guide" || state.view === "profile") {
+          state.view = "list";
+        }
+        renderMain();
+      };
+      desktopSearch.addEventListener("input", (e) => handleSearch(e.target.value));
+      mobileSearch.addEventListener("input", (e) => handleSearch(e.target.value));
+
+      // モーダル外側クリック & Escキー閉じる
+      document.getElementById("modalRoot").addEventListener("click", (e) => {
+        if (e.target.id === "modalRoot") closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+    }
+
+    // アプリケーション起動
+    window.addEventListener("DOMContentLoaded", () => {
+      bindGlobalEvents();
+      renderCategoryNav();
+      renderAuthUI();
+      renderMain();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
